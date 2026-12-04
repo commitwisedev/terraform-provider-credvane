@@ -1,0 +1,20 @@
+Thumbs.db
+out/
+*.iml
+*.ipr
+*.iws
+.project
+build/
+# Tooling
+.idea/
+.DS_Store
+# Web app
+.env.local
+.env.*.local
+# Built provider binary
+/terraform-provider-credvane
+# Terraform working files (examples)
+**/.terraform/
+**/.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
