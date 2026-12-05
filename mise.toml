@@ -3,3 +3,19 @@
 go = "1.26"
 # Release builds (docs/releasing.md); the release workflow pins the same version.
 "aqua:goreleaser/goreleaser" = "2.20.4"
+# Code style (docs/code-style.md)
+"aqua:golangci/golangci-lint" = "2.15.0"
+
+[tasks.lint]
+description = "Check code style: golangci-lint, and terraform fmt for the examples (docs/code-style.md)"
+run = """
+golangci-lint run ./...
+terraform fmt -check -recursive examples
+"""
+
+[tasks.format]
+description = "Format Go (gofmt, goimports) and the examples (terraform fmt)"
+run = """
+golangci-lint fmt ./...
+terraform fmt -recursive examples
+"""

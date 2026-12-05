@@ -67,10 +67,10 @@ resource "credvane_issuer" "company_gitlab" {
 
 resource "credvane_workload_trust" "from_main" {
   name     = "deploy-from-main"
-  issuer   = credvane_issuer.company_gitlab.url      # referenced by URL
+  issuer   = credvane_issuer.company_gitlab.url # referenced by URL
   audience = "credvane"
-  identity = credvane_identity.ci_deploy.name        # referenced by name
-  specs    = [credvane_spec.deploy_token.key]        # referenced by key
+  identity = credvane_identity.ci_deploy.name # referenced by name
+  specs    = [credvane_spec.deploy_token.key] # referenced by key
   claims = {
     project_path = "team/service"
   }

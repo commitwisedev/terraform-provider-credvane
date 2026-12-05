@@ -85,6 +85,7 @@ Go is pinned in [`mise.toml`](mise.toml).
 ```
 mise exec -- go build -o terraform-provider-credvane .
 mise exec -- go vet ./... && mise exec -- go test ./...
+mise run lint                    # golangci-lint and terraform fmt (docs/code-style.md)
 ```
 
 The binary **must** be named `terraform-provider-credvane` — Terraform only loads plugins with that prefix.

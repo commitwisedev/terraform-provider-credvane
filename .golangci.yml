@@ -1,0 +1,29 @@
+# Go checks for the provider; see docs/code-style.md. Run: mise exec -- golangci-lint run
+version: "2"
+linters:
+  default: standard   # errcheck, govet, ineffassign, staticcheck, unused
+  enable:
+    - misspell
+    - bodyclose
+    - errorlint
+    - gosec
+  settings:
+    errcheck:
+      exclude-functions:
+        - (io.Closer).Close
+    gosec:
+      excludes:
+        - G101  # "hardcoded credentials": attribute and environment variable names, not secrets
+    staticcheck:
+      checks:
+        - all
+        - -ST1000  # package comments
+        - -ST1005  # error strings may start with "Credvane", the product's name
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters: [errcheck, gosec]
+formatters:
+  enable:
+    - gofmt
+    - goimports
