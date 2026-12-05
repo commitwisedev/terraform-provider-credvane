@@ -1,3 +1,5 @@
 [tools]
 # The module needs Go 1.25 or later (go.mod); terraform-plugin-framework 1.19 requires it.
 go = "1.26"
+# Release builds (docs/releasing.md); the release workflow pins the same version.
+"aqua:goreleaser/goreleaser" = "2.20.4"

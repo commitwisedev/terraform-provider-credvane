@@ -11,8 +11,9 @@ build/
 # Web app
 .env.local
 .env.*.local
-# Built provider binary
+# Built provider binary, and GoReleaser's output
 /terraform-provider-credvane
+/dist/
 # Terraform working files (examples)
 **/.terraform/
 **/.terraform.lock.hcl

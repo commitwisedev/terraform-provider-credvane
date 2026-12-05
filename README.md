@@ -81,12 +81,14 @@ export CREDVANE_API_KEY=cat_...        # an admin API key from Admin -> Settings
 
 See [`examples/`](examples) for a runnable configuration.
 
-## Distribution (not set up yet)
+## Distribution
 
-- **Public Terraform Registry** (`commitwisedev/credvane`): this repository, with GPG-signed GoReleaser releases.
-  Not set up yet.
-- **Self-hosted**: a filesystem mirror, a network mirror, or `dev_overrides`. GoReleaser builds the multi-platform
-  binaries and `SHA256SUMS`; host them where your `.terraformrc` points. Tag releases `vX.Y.Z`.
+- **Public Terraform Registry** (`commitwisedev/credvane`): pushing a tag `vX.Y.Z` builds every platform with
+  GoReleaser, signs the checksums with the Registry's GPG key, attests build provenance, and creates the GitHub
+  release the Registry installs from. The key and the Registry still have to be set up once; nothing is published
+  yet. See [releasing](docs/releasing.md).
+- **Self-hosted**: a filesystem mirror, a network mirror, or `dev_overrides`. Put a release's zips where your
+  `.terraformrc` points.
 
 ## License
 
