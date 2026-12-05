@@ -1,17 +1,13 @@
-Thumbs.db
-out/
-*.iml
-*.ipr
-*.iws
-.project
-build/
-# Tooling
+# Editors and operating systems
 .idea/
+.vscode/
+*.iml
 .DS_Store
-# Web app
+Thumbs.db
+# Local environment
+.env
 .env.local
-.env.*.local
-# Built provider binary, and GoReleaser's output
+# The provider binary built by `go build`, and GoReleaser's output
 /terraform-provider-credvane
 /dist/
 # Terraform working files (examples)

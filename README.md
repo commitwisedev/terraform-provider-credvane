@@ -2,7 +2,8 @@
 
 A Terraform provider for managing a Credvane organization's **configuration** through its versioned admin API
 (`/api/v1/admin`) — specs, identities, issuers, sources, workload-trust policies, notification settings and channels,
-and audit retention and streams. It never manages credential *values*: those are read at runtime by a workload's token, never by Terraform.
+and audit retention and streams. It never manages credential *values*: those are read at runtime by a workload's token,
+never by Terraform.
 
 It is built against the stable **`admin-v1` OpenAPI contract** (the `credvane-admin-api-v1-admin-v1.yml` the server
 generates). The server lives in [`commitwisedev/credvane`](https://github.com/commitwisedev/credvane); when its
@@ -71,9 +72,9 @@ Use `data.credvane_issuer.github` to reference the built-in, read-only GitHub/Gi
 `credvane_audit_stream.header_value_wo` are write-only attributes (Terraform **1.11 or later**): the value is sent to
 Credvane, which keeps it in its own secret store, and is never written to Terraform state. Terraform cannot see whether
 it changed, so bump the matching `*_wo_version` to send a new one. Use an `ephemeral` variable for it, as
-[`examples/notifications.tf`](examples/notifications.tf) and [`examples/audit.tf`](examples/audit.tf) do. After `terraform import`
-the first plan shows an update (the version is unknown until then, and addresses take your spelling); it settles after
-one apply.
+[`examples/notifications.tf`](examples/notifications.tf) and [`examples/audit.tf`](examples/audit.tf) do. After
+`terraform import` the first plan shows an update (the version is unknown until then, and addresses take your spelling);
+it settles after one apply.
 
 Planned next: **acceptance tests** against a Dockerized Credvane (the provider has been exercised end-to-end by hand —
 apply/plan/destroy — but there is no automated `TF_ACC` suite yet).
