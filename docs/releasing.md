@@ -21,7 +21,11 @@ identity, as the CLI's releases have).
 
 ## One-time setup
 
-These need people with access to the `commitwisedev` organization; none of it is in this repository.
+Done for `commitwisedev` in December 2026: the provider is
+[published](https://registry.terraform.io/providers/commitwisedev/credvane/latest) from `v0.1.0`, through an HCP
+Terraform organization that holds the `commitwisedev` public namespace. The steps stay here for replacing the key or
+setting up again. They need people with access to the `commitwisedev` organization; none of it is in this
+repository.
 
 ### 1. A signing key
 
@@ -48,11 +52,15 @@ They are not managed with Terraform: a `github_actions_secret` would keep the pr
 
 ### 3. The Terraform Registry
 
-1. Sign in to the Registry with a GitHub account in the `commitwisedev` organization, and let it see the
-   organization.
-2. **User settings → Signing keys**: add `credvane-provider-signing.pub.asc` for the `commitwisedev` namespace.
-3. **Publish → Provider**: choose `commitwisedev/terraform-provider-credvane`. The Registry adds a webhook, so later
-   releases are picked up on their own.
+The `commitwisedev` namespace belongs to an HCP Terraform organization (Registry → Public namespaces):
+
+1. Sign in to the Registry and to HCP Terraform with a GitHub account that owns `commitwisedev`. Allow the Terraform
+   Registry OAuth app for the organization, and install the **Terraform Cloud** GitHub App on `commitwisedev` with
+   access to this repository. If a page does not show the organization at first, reload it.
+2. Add `credvane-provider-signing.pub.asc` as the namespace's GPG key.
+3. Publish needs a finished release on GitHub first (`vX.Y.Z`, not a draft). Then **Publish → Provider**, repository
+   `commitwisedev/terraform-provider-credvane`, category **Security & Authentication**. Later releases are picked up
+   on their own.
 
 ## Releasing
 

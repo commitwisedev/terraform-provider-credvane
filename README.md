@@ -8,6 +8,37 @@ It is built against the stable **`admin-v1` OpenAPI contract** (the `credvane-ad
 generates). The server lives in [`commitwisedev/credvane`](https://github.com/commitwisedev/credvane); when its
 versioned admin API changes, the matching resources change here.
 
+## Install
+
+Published on the Terraform Registry as
+[`commitwisedev/credvane`](https://registry.terraform.io/providers/commitwisedev/credvane/latest):
+
+```hcl
+terraform {
+  required_providers {
+    credvane = {
+      source  = "commitwisedev/credvane"
+      version = "~> 0.1"
+    }
+  }
+}
+
+provider "credvane" {
+  base_url = "https://credvane.example.com"   # or CREDVANE_BASE_URL
+  # api_key: an admin API key (cat_...), from Settings -> API keys. Set CREDVANE_API_KEY rather than writing it here.
+}
+```
+
+```
+export CREDVANE_API_KEY=cat_...
+terraform init
+terraform plan
+```
+
+Releases are signed with GPG (the key the Registry knows), so `terraform init` reports the provider as self-signed with
+that key's id. See [`examples/`](examples) for complete configurations, and Credvane's
+[Terraform guide](https://credvane.dev/docs/terraform).
+
 ## Status
 
 Resources implemented (each with create/read/update/delete + `terraform import` by natural key):
@@ -47,19 +78,18 @@ one apply.
 Planned next: **acceptance tests** against a Dockerized Credvane (the provider has been exercised end-to-end by hand —
 apply/plan/destroy — but there is no automated `TF_ACC` suite yet).
 
-## Build
+## Develop
 
 Go is pinned in [`mise.toml`](mise.toml).
 
 ```
 mise exec -- go build -o terraform-provider-credvane .
+mise exec -- go vet ./... && mise exec -- go test ./...
 ```
 
 The binary **must** be named `terraform-provider-credvane` — Terraform only loads plugins with that prefix.
 
-## Use it locally — `dev_overrides` (no registry)
-
-The provider isn't published to a registry. For development, point Terraform at your local build in `~/.terraformrc`:
+To try a local build instead of the Registry's, point Terraform at it in `~/.terraformrc`:
 
 ```hcl
 provider_installation {
@@ -71,8 +101,8 @@ provider_installation {
 }
 ```
 
-With `dev_overrides` you do **not** run `terraform init`; just `terraform plan` / `apply`. Set the key and URL in the
-environment:
+With `dev_overrides` you do **not** run `terraform init`; just `terraform plan` / `apply`. Remove the override to go
+back to the Registry's version. Set the key and URL in the environment:
 
 ```
 export CREDVANE_BASE_URL=http://localhost:9091
@@ -81,14 +111,13 @@ export CREDVANE_API_KEY=cat_...        # an admin API key from Admin -> Settings
 
 See [`examples/`](examples) for a runnable configuration.
 
-## Distribution
+## Releases
 
-- **Public Terraform Registry** (`commitwisedev/credvane`): pushing a tag `vX.Y.Z` builds every platform with
-  GoReleaser, signs the checksums with the Registry's GPG key, attests build provenance, and creates the GitHub
-  release the Registry installs from. The key and the Registry still have to be set up once; nothing is published
-  yet. See [releasing](docs/releasing.md).
-- **Self-hosted**: a filesystem mirror, a network mirror, or `dev_overrides`. Put a release's zips where your
-  `.terraformrc` points.
+Pushing a tag `vX.Y.Z` builds every platform with GoReleaser, signs the checksums with the Registry's GPG key, attests
+build provenance (Sigstore), and creates the GitHub release; the Registry picks it up within minutes. Each release can
+be checked by hand: see [releasing](docs/releasing.md).
+
+Terraform can also install a release without the Registry, from a filesystem or network mirror holding its zips.
 
 ## License
 
